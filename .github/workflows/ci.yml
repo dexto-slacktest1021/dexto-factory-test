@@ -31,3 +31,12 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Changelog entry
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "$GITHUB_BASE_REF"
+          changed=$(git diff --name-only FETCH_HEAD HEAD)
+          if echo "$changed" | grep -qE '^(src/|index\.html)'; then
+            echo "$changed" | grep -qx CHANGELOG.md || { echo "::error::Changes to src/ or index.html need a CHANGELOG.md entry"; exit 1; }
+          fi
