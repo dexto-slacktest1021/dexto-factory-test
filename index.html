@@ -6,7 +6,17 @@
 <style>
   body { font-family: sans-serif; max-width: 360px; margin: 40px auto; }
   label { display: block; margin: 8px 0; }
-  button { background: #ddd; color: #fff; border: 0; padding: 4px 8px; }
+  button {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font: 600 16px/1.2 sans-serif;
+    cursor: pointer;
+  }
+  button:hover { background: #1e40af; }
+  button:focus-visible { outline: 2px solid #1e3a8a; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -14,7 +24,7 @@
 <label>Bill <input id="bill" type="number" value="100"></label>
 <label>Tip % <input id="tip" type="number" value="0"></label>
 <label>People <input id="people" type="number" value="3"></label>
-<button id="go">calc</button>
+<button id="go" type="button">Split bill</button>
 <p id="out"></p>
 <script src="src/split.js"></script>
 <script>
