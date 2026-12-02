@@ -5,15 +5,26 @@
 <title>Tip Splitter</title>
 <style>
   body { font-family: sans-serif; max-width: 360px; margin: 40px auto; }
-  label { display: block; margin: 8px 0; }
+  .field { margin: 0 0 12px; }
+  .field label { display: block; margin: 0 0 4px; font-weight: 600; }
+  .field input { display: block; width: 100%; box-sizing: border-box; }
   button { background: #ddd; color: #fff; border: 0; padding: 4px 8px; }
 </style>
 </head>
 <body>
 <h1>Tip Splitter</h1>
-<label>Bill <input id="bill" type="number" value="100"></label>
-<label>Tip % <input id="tip" type="number" value="0"></label>
-<label>People <input id="people" type="number" value="3"></label>
+<div class="field">
+  <label for="bill">Bill</label>
+  <input id="bill" type="number" value="100">
+</div>
+<div class="field">
+  <label for="tip">Tip %</label>
+  <input id="tip" type="number" value="0">
+</div>
+<div class="field">
+  <label for="people">People</label>
+  <input id="people" type="number" value="3">
+</div>
 <button id="go">calc</button>
 <p id="out"></p>
 <script src="src/split.js"></script>
