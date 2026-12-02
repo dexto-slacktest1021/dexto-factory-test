@@ -20,3 +20,13 @@ test("uneven shares add up to the total", () => {
     result.higherShare * result.higherCount;
   assert.equal(paid, result.total);
 });
+
+test("rejects a tip above 100 percent", () => {
+  assert.deepEqual(splitBill(100, 101, 2), {
+    error: "Tip cannot be more than 100%.",
+  });
+});
+
+test("allows a tip of exactly 100 percent", () => {
+  assert.deepEqual(splitBill(50, 100, 2), { total: 100, share: 50 });
+});

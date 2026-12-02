@@ -29,6 +29,10 @@
       Number(document.getElementById("tip").value),
       count
     );
+    if (r.error) {
+      out.textContent = r.error;
+      return;
+    }
     if (r.higherCount) {
       const lowerCount = count - r.higherCount;
       out.textContent =
