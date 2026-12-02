@@ -18,9 +18,27 @@
 <p id="out"></p>
 <script src="src/split.js"></script>
 <script>
+  function money(amount) {
+    return "$" + amount;
+  }
+
   document.getElementById("go").onclick = function () {
-    const r = splitBill(Number(bill.value), Number(tip.value), Number(people.value));
-    out.textContent = "Each pays $" + r.share + " (total $" + r.total + ")";
+    const count = Number(document.getElementById("people").value);
+    const r = splitBill(
+      Number(document.getElementById("bill").value),
+      Number(document.getElementById("tip").value),
+      count
+    );
+    if (r.higherCount) {
+      const lowerCount = count - r.higherCount;
+      out.textContent =
+        lowerCount + (lowerCount === 1 ? " person pays " : " people pay ") +
+        money(r.share) + " and " +
+        r.higherCount + (r.higherCount === 1 ? " person pays " : " people pay ") +
+        money(r.higherShare) + " (a cent more) (total " + money(r.total) + ")";
+    } else {
+      out.textContent = "Each pays " + money(r.share) + " (total " + money(r.total) + ")";
+    }
   };
 </script>
 </body>
