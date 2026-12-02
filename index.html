@@ -24,11 +24,17 @@
 
   document.getElementById("go").onclick = function () {
     const count = Number(document.getElementById("people").value);
-    const r = splitBill(
-      Number(document.getElementById("bill").value),
-      Number(document.getElementById("tip").value),
-      count
-    );
+    let r;
+    try {
+      r = splitBill(
+        Number(document.getElementById("bill").value),
+        Number(document.getElementById("tip").value),
+        count
+      );
+    } catch (err) {
+      out.textContent = err && err.message ? err.message : "Could not split the bill.";
+      return;
+    }
     if (r.higherCount) {
       const lowerCount = count - r.higherCount;
       out.textContent =
