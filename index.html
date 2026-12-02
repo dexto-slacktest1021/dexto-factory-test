@@ -16,12 +16,9 @@
 <label>People <input id="people" type="number" value="3"></label>
 <button id="go">calc</button>
 <p id="out"></p>
+<script src="src/money.js"></script>
 <script src="src/split.js"></script>
 <script>
-  function money(amount) {
-    return "$" + amount;
-  }
-
   document.getElementById("go").onclick = function () {
     const count = Number(document.getElementById("people").value);
     const r = splitBill(
@@ -33,11 +30,11 @@
       const lowerCount = count - r.higherCount;
       out.textContent =
         lowerCount + (lowerCount === 1 ? " person pays " : " people pay ") +
-        money(r.share) + " and " +
+        formatMoney(r.share) + " and " +
         r.higherCount + (r.higherCount === 1 ? " person pays " : " people pay ") +
-        money(r.higherShare) + " (a cent more) (total " + money(r.total) + ")";
+        formatMoney(r.higherShare) + " (a cent more) (total " + formatMoney(r.total) + ")";
     } else {
-      out.textContent = "Each pays " + money(r.share) + " (total " + money(r.total) + ")";
+      out.textContent = "Each pays " + formatMoney(r.share) + " (total " + formatMoney(r.total) + ")";
     }
   };
 </script>
