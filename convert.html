@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unit Converter</title>
+<style>
+  body { font-family: sans-serif; max-width: 360px; margin: 40px auto; }
+  nav a { margin-right: 12px; }
+  label { display: block; margin: 8px 0; }
+  button { background: #ddd; color: #fff; border: 0; padding: 4px 8px; margin-right: 8px; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Tip Splitter</a>
+  <a href="convert.html">Unit Converter</a>
+</nav>
+<h1>Unit Converter</h1>
+<label>Value <input id="value" type="number" value="1" step="any"></label>
+<button id="to-miles" type="button">km to miles</button>
+<button id="to-km" type="button">miles to km</button>
+<p id="out"></p>
+<script src="src/convert.js"></script>
+<script>
+  function show(text) {
+    document.getElementById("out").textContent = text;
+  }
+
+  function readValue() {
+    return Number(document.getElementById("value").value);
+  }
+
+  document.getElementById("to-miles").onclick = function () {
+    const km = readValue();
+    if (!Number.isFinite(km)) {
+      show("Enter a number.");
+      return;
+    }
+    show(km + " km = " + unitConvert.kmToMiles(km) + " miles");
+  };
+
+  document.getElementById("to-km").onclick = function () {
+    const miles = readValue();
+    if (!Number.isFinite(miles)) {
+      show("Enter a number.");
+      return;
+    }
+    show(miles + " miles = " + unitConvert.milesToKm(miles) + " km");
+  };
+</script>
+</body>
+</html>

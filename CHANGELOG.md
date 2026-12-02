@@ -1,4 +1,5 @@
 # Changelog
 
+- Add a Unit Converter page for kilometres and miles (#36).
 - Fix tip split so shares add up to the total when it does not divide evenly.
 - Add the Tip Splitter page.
