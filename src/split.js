@@ -2,6 +2,9 @@
 
 /** Split a bill plus tip between people so the shares add up to the total. */
 function splitBill(bill, tipPercent, people) {
+  if (!(people > 0)) {
+    return { error: "Enter at least 1 person." };
+  }
   const totalCents = Math.round(bill * (1 + tipPercent / 100) * 100);
   const baseCents = Math.floor(totalCents / people);
   const higherCount = totalCents - baseCents * people;
