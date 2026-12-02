@@ -1,0 +1,17 @@
+name: Slow check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  slow-check:
+    name: slow-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait then confirm
+        run: |
+          sleep 420
+          echo ok
