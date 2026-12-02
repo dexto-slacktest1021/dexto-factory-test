@@ -13,7 +13,7 @@
 <h1>Tip Splitter</h1>
 <label>Bill <input id="bill" type="number" value="100"></label>
 <label>Tip % <input id="tip" type="number" value="0"></label>
-<label>People <input id="people" type="number" value="3"></label>
+<label>People <input id="people" type="number" min="1" step="1" value="3"></label>
 <button id="go">calc</button>
 <p id="out"></p>
 <script src="src/split.js"></script>
@@ -24,11 +24,17 @@
 
   document.getElementById("go").onclick = function () {
     const count = Number(document.getElementById("people").value);
-    const r = splitBill(
-      Number(document.getElementById("bill").value),
-      Number(document.getElementById("tip").value),
-      count
-    );
+    let r;
+    try {
+      r = splitBill(
+        Number(document.getElementById("bill").value),
+        Number(document.getElementById("tip").value),
+        count
+      );
+    } catch (err) {
+      out.textContent = err.message;
+      return;
+    }
     if (r.higherCount) {
       const lowerCount = count - r.higherCount;
       out.textContent =
