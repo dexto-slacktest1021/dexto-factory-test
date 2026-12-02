@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <title>Tip Splitter</title>
 <style>
+  :root { color-scheme: light dark; }
   body { font-family: sans-serif; max-width: 360px; margin: 40px auto; }
   label { display: block; margin: 8px 0; }
   button { background: #ddd; color: #fff; border: 0; padding: 4px 8px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121212; color: #f2f2f2; }
+    button { background: #3a3a3a; color: #f2f2f2; }
+    input { background: #1e1e1e; color: #f2f2f2; border: 1px solid #555; }
+  }
 </style>
 </head>
 <body>
