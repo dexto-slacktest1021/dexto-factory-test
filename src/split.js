@@ -16,5 +16,14 @@ function splitBill(bill, tipPercent, people) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { splitBill };
-else window.splitBill = splitBill;
+/** Tip amount each person covers, in dollars, rounded to the cent. */
+function tipPerPerson(bill, tipPercent, people) {
+  const tipCents = Math.round(bill * tipPercent);
+  return Math.round(tipCents / people) / 100;
+}
+
+if (typeof module !== "undefined") module.exports = { splitBill, tipPerPerson };
+else {
+  window.splitBill = splitBill;
+  window.tipPerPerson = tipPerPerson;
+}

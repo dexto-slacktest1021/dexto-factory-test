@@ -16,6 +16,7 @@
 <label>People <input id="people" type="number" value="3"></label>
 <button id="go">calc</button>
 <p id="out"></p>
+<p id="tip-line"></p>
 <script src="src/split.js"></script>
 <script>
   function money(amount) {
@@ -39,6 +40,13 @@
     } else {
       out.textContent = "Each pays " + money(r.share) + " (total " + money(r.total) + ")";
     }
+    const eachTip = tipPerPerson(
+      Number(document.getElementById("bill").value),
+      Number(document.getElementById("tip").value),
+      count
+    );
+    document.getElementById("tip-line").textContent =
+      "Tip per person: $" + eachTip.toFixed(2);
   };
 </script>
 </body>
