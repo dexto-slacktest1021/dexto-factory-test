@@ -20,3 +20,21 @@ test("uneven shares add up to the total", () => {
     result.higherShare * result.higherCount;
   assert.equal(paid, result.total);
 });
+
+test("refuses zero people instead of dividing", () => {
+  assert.throws(() => splitBill(80, 15, 0), /Enter at least 1 person/);
+});
+
+test("refuses negative people instead of dividing", () => {
+  assert.throws(() => splitBill(80, 15, -2), /Enter at least 1 person/);
+});
+
+test("the page shows the people error instead of Infinity", () => {
+  const html = require("node:fs").readFileSync(
+    require("node:path").join(__dirname, "..", "index.html"),
+    "utf8"
+  );
+  assert.match(html, /catch\s*\(\s*err\s*\)/);
+  assert.match(html, /err\.message/);
+  assert.doesNotMatch(html, /Infinity/);
+});
