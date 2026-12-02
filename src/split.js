@@ -16,5 +16,17 @@ function splitBill(bill, tipPercent, people) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { splitBill };
-else window.splitBill = splitBill;
+/** Always show cents, so $30 renders as $30.00. */
+function formatMoney(amount) {
+  if (!Number.isFinite(amount)) {
+    throw new Error("Amount must be a finite number.");
+  }
+  const sign = amount < 0 ? "-" : "";
+  return sign + "$" + Math.abs(amount).toFixed(2);
+}
+
+if (typeof module !== "undefined") module.exports = { splitBill, formatMoney };
+else {
+  window.splitBill = splitBill;
+  window.formatMoney = formatMoney;
+}
