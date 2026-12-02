@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tip Splitter</title>
+<style>
+  body { font-family: sans-serif; max-width: 360px; margin: 40px auto; }
+  label { display: block; margin: 8px 0; }
+  button { background: #ddd; color: #fff; border: 0; padding: 4px 8px; }
+</style>
+</head>
+<body>
+<h1>Tip Splitter</h1>
+<label>Bill <input id="bill" type="number" value="100"></label>
+<label>Tip % <input id="tip" type="number" value="0"></label>
+<label>People <input id="people" type="number" value="3"></label>
+<button id="go">calc</button>
+<p id="out"></p>
+<script src="src/split.js"></script>
+<script>
+  document.getElementById("go").onclick = function () {
+    const r = splitBill(Number(bill.value), Number(tip.value), Number(people.value));
+    out.textContent = "Each pays $" + r.share + " (total $" + r.total + ")";
+  };
+</script>
+</body>
+</html>
