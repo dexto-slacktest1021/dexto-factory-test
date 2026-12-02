@@ -15,6 +15,7 @@
 <label>Tip % <input id="tip" type="number" value="0"></label>
 <label>People <input id="people" type="number" value="3"></label>
 <button id="go">calc</button>
+<button id="reset" type="button">Reset</button>
 <p id="out"></p>
 <script src="src/split.js"></script>
 <script>
@@ -39,6 +40,13 @@
     } else {
       out.textContent = "Each pays " + money(r.share) + " (total " + money(r.total) + ")";
     }
+  };
+
+  document.getElementById("reset").onclick = function () {
+    document.getElementById("bill").value = "100";
+    document.getElementById("tip").value = "0";
+    document.getElementById("people").value = "3";
+    out.textContent = "";
   };
 </script>
 </body>
