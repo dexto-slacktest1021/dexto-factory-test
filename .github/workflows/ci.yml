@@ -29,6 +29,44 @@ jobs:
             echo "No package.json; skipping install"
           fi
 
+      - name: Source files have matching tests
+        run: |
+          node <<'EOF'
+          const { execFileSync } = require("node:child_process");
+          const fs = require("node:fs");
+          const path = require("node:path");
+
+          function matchingTest(file) {
+            const dir = path.posix.dirname(file);
+            const base = path.posix.basename(file);
+            const ext = path.posix.extname(base);
+            const stem = ext ? base.slice(0, -ext.length) : base;
+            const stemSafe = stem.length > 0 ? stem : base;
+            return path.posix.join(dir, `${stemSafe}.test.js`);
+          }
+
+          const files = execFileSync("git", ["ls-files", "-z", "--", "src"], {
+            encoding: "utf8",
+          })
+            .split("\0")
+            .filter((file) => file && !file.endsWith(".test.js"));
+
+          const missing = [];
+          for (const file of files) {
+            const testFile = matchingTest(file);
+            if (!fs.existsSync(testFile)) missing.push({ file, testFile });
+          }
+
+          if (missing.length > 0) {
+            for (const { file, testFile } of missing) {
+              console.error(`::error file=${file}::${file} has no matching ${testFile}`);
+            }
+            process.exit(1);
+          }
+
+          console.log(`Checked ${files.length} source file(s); each has a matching .test.js file.`);
+          EOF
+
       - name: Run tests
         run: npm test
 
