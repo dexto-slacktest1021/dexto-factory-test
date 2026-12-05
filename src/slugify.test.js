@@ -27,3 +27,7 @@ test("returns an empty string for punctuation-only input", () => {
 test("turns accented letters into plain letters", () => {
   assert.equal(slugify("Crème brûlée"), "creme-brulee");
 });
+
+test("folds uppercase accented letters", () => {
+  assert.equal(slugify("ÉCOLE Île"), "ecole-ile");
+});
