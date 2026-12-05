@@ -1,5 +1,6 @@
 # Changelog
 
+- Fold accented letters in slugify so they become plain letters. (#50)
 - Add a Percent Calculator page for a percent of a value. (#48)
 - Widen the bill input so a 7-digit amount stays visible. (#39)
 - Add a Unit Converter page for kilometres and miles (#36).
