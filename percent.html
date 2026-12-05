@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Percent Calculator</title>
+<style>
+  body { font-family: sans-serif; max-width: 360px; margin: 40px auto; }
+  nav a { margin-right: 12px; }
+  label { display: block; margin: 8px 0; }
+  button { background: #ddd; color: #fff; border: 0; padding: 4px 8px; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Tip Splitter</a>
+  <a href="convert.html">Unit Converter</a>
+  <a href="percent.html">Percent Calculator</a>
+</nav>
+<h1>Percent Calculator</h1>
+<label>Value <input id="value" type="number" value="200" step="any"></label>
+<label>Percent <input id="pct" type="number" value="10" step="any"></label>
+<button id="go" type="button">calc</button>
+<p id="out"></p>
+<script src="src/percent.js"></script>
+<script>
+  function show(text) {
+    document.getElementById("out").textContent = text;
+  }
+
+  document.getElementById("go").onclick = function () {
+    const value = Number(document.getElementById("value").value);
+    const pct = Number(document.getElementById("pct").value);
+    if (!Number.isFinite(value) || !Number.isFinite(pct)) {
+      show("Enter numbers.");
+      return;
+    }
+    show(pct + "% of " + value + " is " + percentCalc.percentOf(value, pct));
+  };
+</script>
+</body>
+</html>
