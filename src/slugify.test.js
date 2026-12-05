@@ -23,3 +23,11 @@ test("collapses repeated hyphens", () => {
 test("returns an empty string for punctuation-only input", () => {
   assert.equal(slugify("!!!"), "");
 });
+
+test("turns accented letters into plain letters", () => {
+  assert.equal(slugify("Crème brûlée"), "creme-brulee");
+});
+
+test("folds uppercase accented letters", () => {
+  assert.equal(slugify("ÉCOLE Île"), "ecole-ile");
+});
