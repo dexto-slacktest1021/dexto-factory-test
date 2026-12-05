@@ -2,7 +2,8 @@
 
 /**
  * Turn text into a URL-safe slug.
- * Lowercases, trims, turns spaces and underscores into hyphens,
+ * Lowercases, trims, turns accented letters into plain letters,
+ * turns spaces and underscores into hyphens,
  * drops anything that is not a letter, number, or hyphen, and
  * collapses repeated hyphens.
  * @param {string} text
@@ -10,6 +11,8 @@
  */
 function slugify(text) {
   return String(text)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
     .trim()
     .replace(/[\s_]+/g, "-")
