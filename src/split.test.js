@@ -20,3 +20,22 @@ test("uneven shares add up to the total", () => {
     result.higherShare * result.higherCount;
   assert.equal(paid, result.total);
 });
+
+test("rejects a negative tip instead of shrinking the bill", () => {
+  assert.deepEqual(splitBill(100, -20, 2), {
+    error: "Tip cannot be negative.",
+  });
+});
+
+test("allows a tip of zero", () => {
+  assert.deepEqual(splitBill(100, 0, 2), { total: 100, share: 50 });
+});
+
+test("the page shows a negative tip error instead of a reduced share", () => {
+  const html = require("node:fs").readFileSync(
+    require("node:path").join(__dirname, "..", "index.html"),
+    "utf8"
+  );
+  assert.match(html, /if\s*\(\s*r\.error\s*\)/);
+  assert.match(html, /out\.textContent\s*=\s*r\.error/);
+});
