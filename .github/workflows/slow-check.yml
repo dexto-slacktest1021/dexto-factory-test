@@ -1,0 +1,12 @@
+name: Slow check
+
+on:
+  pull_request:
+
+jobs:
+  slow-check:
+    name: Slow check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sleep then pass
+        run: sleep 240
