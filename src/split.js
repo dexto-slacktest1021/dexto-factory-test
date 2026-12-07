@@ -1,11 +1,21 @@
 "use strict";
 
+/** A typed minus counts, including "-0" and a minus after spaces such as " -5". */
+function tipIsNegative(tipPercent) {
+  if (typeof tipPercent === "string" && tipPercent.trim().startsWith("-")) {
+    return true;
+  }
+  const tip = typeof tipPercent === "string" ? Number(tipPercent) : tipPercent;
+  return Object.is(tip, -0) || tip < 0;
+}
+
 /** Split a bill plus tip between people so the shares add up to the total. */
 function splitBill(bill, tipPercent, people) {
-  if (tipPercent < 0) {
+  if (tipIsNegative(tipPercent)) {
     return { error: "Tip cannot be negative." };
   }
-  const totalCents = Math.round(bill * (1 + tipPercent / 100) * 100);
+  const tip = typeof tipPercent === "string" ? Number(tipPercent) : tipPercent;
+  const totalCents = Math.round(bill * (1 + tip / 100) * 100);
   const baseCents = Math.floor(totalCents / people);
   const higherCount = totalCents - baseCents * people;
   const total = totalCents / 100;

@@ -20,7 +20,7 @@
 </nav>
 <h1>Tip Splitter</h1>
 <label>Bill <input id="bill" type="number" value="100"></label>
-<label>Tip % <input id="tip" type="number" value="0"></label>
+<label>Tip % <input id="tip" type="text" inputmode="decimal" value="0" autocomplete="off"></label>
 <label>People <input id="people" type="number" value="3"></label>
 <button id="go">calc</button>
 <p id="out"></p>
@@ -34,7 +34,7 @@
     const count = Number(document.getElementById("people").value);
     const r = splitBill(
       Number(document.getElementById("bill").value),
-      Number(document.getElementById("tip").value),
+      document.getElementById("tip").value,
       count
     );
     if (r.error) {
