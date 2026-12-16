@@ -1,0 +1,12 @@
+name: slow-check-4746
+
+on:
+  pull_request:
+
+jobs:
+  slow-check:
+    name: Sleep then pass
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sleep then pass
+        run: sleep 240
