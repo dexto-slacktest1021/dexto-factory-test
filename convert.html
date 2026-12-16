@@ -37,7 +37,7 @@
       show("Enter a number.");
       return;
     }
-    show(km + " km = " + unitConvert.kmToMiles(km) + " miles");
+    show(km + " km = " + unitConvert.formatConverted(unitConvert.kmToMiles(km)) + " miles");
   };
 
   document.getElementById("to-km").onclick = function () {
@@ -46,7 +46,7 @@
       show("Enter a number.");
       return;
     }
-    show(miles + " miles = " + unitConvert.milesToKm(miles) + " km");
+    show(miles + " miles = " + unitConvert.formatConverted(unitConvert.milesToKm(miles)) + " km");
   };
 </script>
 </body>

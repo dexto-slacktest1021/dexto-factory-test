@@ -13,7 +13,12 @@ function milesToKm(miles) {
   return miles * KM_PER_MILE;
 }
 
-const api = { KM_PER_MILE, kmToMiles, milesToKm };
+/** Round a converted amount for display, to two decimal places. */
+function formatConverted(amount) {
+  return amount.toFixed(2);
+}
+
+const api = { KM_PER_MILE, kmToMiles, milesToKm, formatConverted };
 
 if (typeof module !== "undefined") module.exports = api;
 else window.unitConvert = api;
