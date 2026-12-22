@@ -1,0 +1,24 @@
+# DEXTO-6474 proof record. It deploys nothing: it only records one successful production deployment on GitHub.
+name: Record production release
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/record-production.yml]
+permissions:
+  deployments: write
+jobs:
+  record:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Record one production deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=production&per_page=1" --jq length)
+          [ "$existing" = 0 ] || { echo "A production deployment already exists; nothing recorded."; exit 1; }
+          id=$(jq -n --arg ref "$GITHUB_SHA" '{ref: $ref, environment: "production", production_environment: true, auto_merge: false, required_contexts: []}' |
+            gh api --method POST "repos/$GITHUB_REPOSITORY/deployments" --input - --jq .id)
+          gh api --method POST "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=success --jq .state
