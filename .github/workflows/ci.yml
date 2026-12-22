@@ -29,6 +29,33 @@ jobs:
             echo "No package.json; skipping install"
           fi
 
+      - name: HTML pages have a title
+        run: |
+          node <<'EOF'
+          const { execFileSync } = require("node:child_process");
+          const fs = require("node:fs");
+
+          const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
+            .split("\0")
+            .filter((file) => file.toLowerCase().endsWith(".html"));
+          const title = /<title\b[^>]*>[\s\S]*?<\/title>/i;
+          const missing = [];
+
+          for (const file of files) {
+            const html = fs.readFileSync(file, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+            if (!title.test(html)) missing.push(file);
+          }
+
+          if (missing.length > 0) {
+            for (const file of missing) {
+              console.error(`::error file=${file}::HTML page has no <title> element`);
+            }
+            process.exit(1);
+          }
+
+          console.log(`Checked ${files.length} HTML page(s); each has a <title> element.`);
+          EOF
+
       - name: Run tests
         run: npm test
 
