@@ -12,3 +12,4 @@ cd dexto-factory-test
 ```
 
 Checked in the DEXTO-6474 proof.
+Checked in the DEXTO-6880 proof.
